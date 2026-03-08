@@ -212,6 +212,13 @@ export const categories = [
   { id: "sports", label: "Sports", icon: "/category-sports.png" },
 ] as const;
 
+export const needCategories = [
+  { id: "luxury", label: "Luxury", emoji: "👑" },
+  { id: "economy", label: "Economy", emoji: "💰" },
+  { id: "family", label: "Family", emoji: "👨‍👩‍👧‍👦" },
+  { id: "business", label: "Business", emoji: "💼" },
+] as const;
+
 export const faqData = [
   {
     category: "Accidents",

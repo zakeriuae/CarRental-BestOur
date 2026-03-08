@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, ShieldCheck, BadgeDollarSign, Clock, Car } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShieldCheck, BadgeDollarSign, Clock } from "lucide-react";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
@@ -25,15 +25,21 @@ const slides = [
 const features = [
   {
     icon: ShieldCheck,
-    title: "Safe & Secure Booking",
-    desc: "Secure payment, money-back guarantee & 24/7 support",
+    title: "Safe & Secure",
+    desc: "Secure payment & 24/7 support",
     color: "text-emerald-400",
   },
   {
     icon: BadgeDollarSign,
     title: "Best Prices",
-    desc: "No middleman, direct from owner — save up to 40%",
+    desc: "Direct from owner — save up to 40%",
     color: "text-accent",
+  },
+  {
+    icon: Clock,
+    title: "Instant Booking",
+    desc: "Book in minutes, pick up same day",
+    color: "text-primary",
   },
 ];
 
@@ -53,19 +59,19 @@ const PromoBanner = () => {
   return (
     <div className="mx-4 md:mx-6 lg:mx-8 mt-4">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Feature Cards - Left Side */}
-        <div className="hidden lg:flex flex-col gap-4 order-1">
+        {/* Feature Cards - Left Side (Desktop) */}
+        <div className="hidden lg:flex flex-col gap-3 order-1">
           {features.map((feat, i) => (
             <div
               key={i}
-              className="flex-1 glass rounded-2xl p-5 flex items-start gap-4 hover:scale-[1.02] transition-transform duration-300"
+              className="flex-1 glass rounded-2xl p-4 flex items-start gap-3 hover:scale-[1.02] transition-transform duration-300"
             >
-              <div className={`p-3 rounded-xl bg-primary/10 ${feat.color}`}>
-                <feat.icon className="h-6 w-6" />
+              <div className={`p-2.5 rounded-xl bg-primary/10 ${feat.color}`}>
+                <feat.icon className="h-5 w-5" />
               </div>
               <div>
                 <h3 className="font-bold text-foreground text-sm">{feat.title}</h3>
-                <p className="text-muted-foreground text-xs mt-1 leading-relaxed">{feat.desc}</p>
+                <p className="text-muted-foreground text-xs mt-0.5 leading-relaxed">{feat.desc}</p>
               </div>
             </div>
           ))}
@@ -126,20 +132,18 @@ const PromoBanner = () => {
         </div>
       </div>
 
-      {/* Mobile Feature Cards */}
-      <div className="flex lg:hidden gap-3 mt-3 overflow-x-auto scrollbar-hide">
+      {/* Mobile Feature Cards - 3 in one row */}
+      <div className="grid grid-cols-3 gap-2 mt-3 lg:hidden">
         {features.map((feat, i) => (
           <div
             key={i}
-            className="flex-shrink-0 w-[75%] sm:w-auto sm:flex-1 glass rounded-xl p-4 flex items-start gap-3"
+            className="glass rounded-xl p-2.5 flex flex-col items-center text-center gap-1.5"
           >
-            <div className={`p-2 rounded-lg bg-primary/10 ${feat.color}`}>
-              <feat.icon className="h-5 w-5" />
+            <div className={`p-1.5 rounded-lg bg-primary/10 ${feat.color}`}>
+              <feat.icon className="h-4 w-4" />
             </div>
-            <div>
-              <h3 className="font-bold text-foreground text-xs">{feat.title}</h3>
-              <p className="text-muted-foreground text-[10px] mt-0.5 leading-relaxed">{feat.desc}</p>
-            </div>
+            <h3 className="font-bold text-foreground text-[10px] leading-tight">{feat.title}</h3>
+            <p className="text-muted-foreground text-[8px] leading-tight hidden sm:block">{feat.desc}</p>
           </div>
         ))}
       </div>
