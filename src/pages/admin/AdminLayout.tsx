@@ -79,6 +79,8 @@ const AdminLayout = () => {
     );
   }
 
+  const location = useLocation();
+
   return (
     <div className="flex min-h-screen bg-background">
       <aside className={cn(
@@ -93,7 +95,7 @@ const AdminLayout = () => {
         </div>
         <nav className="flex-1 py-2">
           {navItems.map((item) => {
-            const active = useLocation().pathname === item.path || (item.path === "/admin/fleet" && useLocation().pathname === "/admin");
+            const active = location.pathname === item.path || (item.path === "/admin/fleet" && location.pathname === "/admin");
             return (
               <Link
                 key={item.path}
