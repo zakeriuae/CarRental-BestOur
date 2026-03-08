@@ -28,7 +28,7 @@ const Header = () => {
           CarRental
         </Link>
 
-        <div className="flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-1">
           <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-primary/80">
             <Search className="h-5 w-5" />
           </Button>
