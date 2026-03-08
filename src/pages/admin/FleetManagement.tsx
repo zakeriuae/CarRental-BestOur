@@ -110,13 +110,13 @@ const FleetManagement = () => {
   const days14 = getNext14Days();
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
+    <div className="p-3 md:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Fleet Management</h1>
+          <h1 className="text-xl md:text-2xl font-bold text-foreground">Fleet Management</h1>
           <p className="text-sm text-muted-foreground">{carList.length} vehicles · {carList.filter(c => c.available).length} available</p>
         </div>
-        <Button className="bg-accent text-accent-foreground hover:bg-accent/90 gap-1.5" onClick={() => { resetForm(); setEditDialogOpen(true); }}>
+        <Button className="bg-accent text-accent-foreground hover:bg-accent/90 gap-1.5 w-full sm:w-auto" onClick={() => { resetForm(); setEditDialogOpen(true); }}>
           <Plus className="h-4 w-4" /> Add Car
         </Button>
       </div>
