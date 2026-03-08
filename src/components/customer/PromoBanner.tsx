@@ -1,46 +1,146 @@
 import { useState, useEffect } from "react";
-import { promoBanners } from "@/data/mockData";
+import { ChevronLeft, ChevronRight, ShieldCheck, BadgeDollarSign, Clock, Car } from "lucide-react";
+import hero1 from "@/assets/hero-1.jpg";
+import hero2 from "@/assets/hero-2.jpg";
+import hero3 from "@/assets/hero-3.jpg";
+
+const slides = [
+  {
+    image: hero1,
+    title: "DriveX — Premium Car Rental",
+    subtitle: "The easiest way to rent your dream car",
+  },
+  {
+    image: hero2,
+    title: "SUV Collection",
+    subtitle: "Explore the desert in luxury & style",
+  },
+  {
+    image: hero3,
+    title: "Sports & Exotic Cars",
+    subtitle: "Feel the speed on coastal roads",
+  },
+];
+
+const features = [
+  {
+    icon: ShieldCheck,
+    title: "Safe & Secure Booking",
+    desc: "Secure payment, money-back guarantee & 24/7 support",
+    color: "text-emerald-400",
+  },
+  {
+    icon: BadgeDollarSign,
+    title: "Best Prices",
+    desc: "No middleman, direct from owner — save up to 40%",
+    color: "text-accent",
+  },
+];
 
 const PromoBanner = () => {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % promoBanners.length);
-    }, 4000);
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
+  const prev = () => setCurrent((c) => (c - 1 + slides.length) % slides.length);
+  const next = () => setCurrent((c) => (c + 1) % slides.length);
+
   return (
-    <div className="relative mx-4 md:mx-6 lg:mx-8 mt-4">
-      <div className="overflow-hidden rounded-xl">
-        <div
-          className="flex transition-transform duration-500 ease-out"
-          style={{ transform: `translateX(-${current * 100}%)` }}
-        >
-          {promoBanners.map((banner) => (
+    <div className="mx-4 md:mx-6 lg:mx-8 mt-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {/* Feature Cards - Left Side */}
+        <div className="hidden lg:flex flex-col gap-4 order-1">
+          {features.map((feat, i) => (
             <div
-              key={banner.id}
-              className={`min-w-full bg-gradient-to-r ${banner.bgColor} rounded-xl p-5 text-primary-foreground`}
+              key={i}
+              className="flex-1 glass rounded-2xl p-5 flex items-start gap-4 hover:scale-[1.02] transition-transform duration-300"
             >
-              <span className="inline-block bg-primary-foreground/20 text-xs font-bold px-2 py-1 rounded-full mb-2">
-                {banner.discount}
-              </span>
-              <h3 className="text-lg font-bold mb-1">{banner.title}</h3>
-              <p className="text-sm opacity-90">{banner.subtitle}</p>
+              <div className={`p-3 rounded-xl bg-primary/10 ${feat.color}`}>
+                <feat.icon className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-bold text-foreground text-sm">{feat.title}</h3>
+                <p className="text-muted-foreground text-xs mt-1 leading-relaxed">{feat.desc}</p>
+              </div>
             </div>
           ))}
         </div>
-      </div>
-      <div className="flex justify-center gap-1.5 mt-3">
-        {promoBanners.map((_, i) => (
+
+        {/* Image Carousel - Right Side */}
+        <div className="lg:col-span-2 order-0 lg:order-2 relative rounded-2xl overflow-hidden group h-[200px] sm:h-[260px] lg:h-full lg:min-h-[280px]">
+          <div
+            className="flex h-full transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(-${current * 100}%)` }}
+          >
+            {slides.map((slide, i) => (
+              <div key={i} className="min-w-full h-full relative">
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-l from-black/70 via-black/30 to-transparent" />
+                <div className="absolute bottom-0 right-0 p-5 sm:p-8 text-right max-w-md">
+                  <h2 className="text-lg sm:text-2xl font-extrabold text-white drop-shadow-lg">
+                    {slide.title}
+                  </h2>
+                  <p className="text-white/80 text-xs sm:text-sm mt-1 drop-shadow">
+                    {slide.subtitle}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Navigation Arrows */}
           <button
+            onClick={prev}
+            className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            onClick={next}
+            className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+
+          {/* Dots */}
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === current ? "w-6 bg-white" : "w-1.5 bg-white/50"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Feature Cards */}
+      <div className="flex lg:hidden gap-3 mt-3 overflow-x-auto scrollbar-hide">
+        {features.map((feat, i) => (
+          <div
             key={i}
-            onClick={() => setCurrent(i)}
-            className={`h-1.5 rounded-full transition-all ${
-              i === current ? "w-6 bg-primary" : "w-1.5 bg-border"
-            }`}
-          />
+            className="flex-shrink-0 w-[75%] sm:w-auto sm:flex-1 glass rounded-xl p-4 flex items-start gap-3"
+          >
+            <div className={`p-2 rounded-lg bg-primary/10 ${feat.color}`}>
+              <feat.icon className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="font-bold text-foreground text-xs">{feat.title}</h3>
+              <p className="text-muted-foreground text-[10px] mt-0.5 leading-relaxed">{feat.desc}</p>
+            </div>
+          </div>
         ))}
       </div>
     </div>
