@@ -15,7 +15,7 @@ const CarCard = ({ car, mode }: CarCardProps) => {
 
   return (
     <Link to={`/car/${car.id}`} className="block">
-      <div className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-md transition-shadow">
+      <div className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg hover:shadow-glow/10 transition-all duration-300 hover:-translate-y-0.5">
         <div className="relative">
           <img
             src={car.image}
