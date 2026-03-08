@@ -31,14 +31,14 @@ interface CategoryRowProps {
 const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
   return (
     <div className="mt-5 px-4 md:px-6 lg:px-8">
-      {/* Body Type Categories */}
-      <div className="flex gap-3 overflow-x-auto scrollbar-hide">
+      <div className="flex gap-2.5 overflow-x-auto scrollbar-hide">
+        {/* Body Type Categories */}
         {categories.map((cat) => (
           <button
             key={cat.id}
             onClick={() => onSelect(selected === cat.id ? null : cat.id)}
             className={cn(
-              "flex flex-col items-center gap-1.5 min-w-[80px] py-3 px-3 rounded-xl transition-all border",
+              "flex flex-col items-center gap-1.5 min-w-[72px] py-2.5 px-2.5 rounded-xl transition-all border",
               selected === cat.id
                 ? "bg-primary text-primary-foreground border-primary"
                 : "bg-card border-border hover:border-primary/30"
@@ -47,21 +47,22 @@ const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
             <img
               src={iconMap[cat.id]}
               alt={cat.label}
-              className="h-10 w-16 object-contain"
+              className="h-9 w-14 object-contain"
             />
-            <span className="text-xs font-medium whitespace-nowrap">{cat.label}</span>
+            <span className="text-[11px] font-medium whitespace-nowrap">{cat.label}</span>
           </button>
         ))}
-      </div>
 
-      {/* Need-based Categories */}
-      <div className="flex gap-2 mt-3 overflow-x-auto scrollbar-hide">
+        {/* Divider */}
+        <div className="w-px min-h-[48px] bg-border self-center mx-1 shrink-0" />
+
+        {/* Need-based Categories */}
         {needCategories.map((cat) => (
           <button
             key={cat.id}
             onClick={() => onSelect(selected === cat.id ? null : cat.id)}
             className={cn(
-              "flex items-center gap-1.5 px-4 py-2 rounded-full transition-all border text-xs font-semibold whitespace-nowrap",
+              "flex flex-col items-center gap-1.5 min-w-[72px] py-2.5 px-2.5 rounded-xl transition-all border",
               selected === cat.id
                 ? "bg-accent text-accent-foreground border-accent"
                 : "bg-card border-border hover:border-accent/30 text-foreground"
@@ -70,9 +71,9 @@ const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
             <img
               src={needIconMap[cat.id]}
               alt={cat.label}
-              className="h-5 w-5 object-contain"
+              className="h-9 w-9 object-contain"
             />
-            <span>{cat.label}</span>
+            <span className="text-[11px] font-medium whitespace-nowrap">{cat.label}</span>
           </button>
         ))}
       </div>
