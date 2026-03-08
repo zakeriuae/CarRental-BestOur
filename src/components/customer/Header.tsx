@@ -8,8 +8,8 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 bg-primary text-primary-foreground">
       <div className="flex items-center justify-between px-4 py-3 max-w-6xl mx-auto">
-        <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.png" alt="DriveX" className="h-8" />
+        <Link to="/" className="flex items-center gap-1.5 text-xl font-extrabold tracking-tight text-primary-foreground">
+          Drive<span className="text-accent">X</span>
         </Link>
 
         <div className="flex items-center gap-1">
