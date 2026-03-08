@@ -120,6 +120,7 @@ const Index = () => {
         </div>
       </PageTransition>
 
+      <Footer />
       <BottomNav />
 
       <FilterModal
