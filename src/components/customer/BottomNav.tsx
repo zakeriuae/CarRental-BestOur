@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { icon: Home, label: "Home", path: "/", isWhatsApp: false },
   { icon: CalendarDays, label: "Bookings", path: "/my-bookings", isWhatsApp: false },
-  { icon: MessageCircle, label: "WhatsApp", path: "https://wa.me/", isWhatsApp: true },
+  { icon: MessageCircle, label: "WhatsApp", path: "https://wa.me/+971507158137", isWhatsApp: true },
   { icon: HelpCircle, label: "Support", path: "/support", isWhatsApp: false },
   { icon: User, label: "Profile", path: "/profile", isWhatsApp: false },
 ];
