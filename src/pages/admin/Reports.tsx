@@ -24,7 +24,7 @@ const utilizationData = [
   { name: "Maintenance", value: 10 },
 ];
 
-const COLORS = ["hsl(152, 60%, 42%)", "hsl(174, 72%, 14%)", "hsl(170, 15%, 90%)"];
+const COLORS = ["hsl(252, 60%, 56%)", "hsl(220, 80%, 56%)", "hsl(240, 14%, 80%)"];
 
 const Reports = () => {
   return (
