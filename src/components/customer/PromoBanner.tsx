@@ -12,7 +12,7 @@ const PromoBanner = () => {
   }, []);
 
   return (
-    <div className="relative mx-4 mt-4">
+    <div className="relative mx-4 md:mx-6 lg:mx-8 mt-4">
       <div className="overflow-hidden rounded-xl">
         <div
           className="flex transition-transform duration-500 ease-out"
