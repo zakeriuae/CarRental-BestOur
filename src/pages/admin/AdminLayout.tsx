@@ -1,10 +1,11 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { Car, Tag, ShoppingCart, Users, BarChart3, ChevronLeft, Menu, X } from "lucide-react";
+import { Car, Tag, ShoppingCart, Users, BarChart3, ChevronLeft, Menu, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useTheme } from "next-themes";
 
 const navItems = [
   { label: "Fleet", path: "/admin/fleet", icon: Car },

@@ -61,11 +61,11 @@ const Reports = () => {
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={revenueData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(170, 15%, 90%)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(240, 14%, 85%)" />
                 <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip formatter={(v: number) => `AED ${v.toLocaleString()}`} />
-                <Bar dataKey="revenue" fill="hsl(152, 60%, 42%)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="revenue" fill="hsl(252, 60%, 56%)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
