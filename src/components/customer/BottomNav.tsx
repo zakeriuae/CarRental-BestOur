@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { icon: Home, label: "Home", path: "/" },
-  { icon: Search, label: "Search", path: "/?search=true" },
-  { icon: CalendarDays, label: "Bookings", path: "/booking" },
-  { icon: User, label: "Profile", path: "/profile" },
+  { icon: Search, label: "Search", path: "/" },
+  { icon: CalendarDays, label: "Bookings", path: "/my-bookings" },
+  { icon: User, label: "Profile", path: "/support" },
 ];
 
 const BottomNav = () => {
