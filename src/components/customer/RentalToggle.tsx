@@ -7,7 +7,7 @@ interface RentalToggleProps {
 
 const RentalToggle = ({ mode, onModeChange }: RentalToggleProps) => {
   return (
-    <div className="flex items-center justify-center mx-4 mt-5">
+    <div className="flex items-center justify-center mx-4 md:mx-6 lg:mx-8 mt-5">
       <div className="flex bg-secondary rounded-full p-1 w-full max-w-xs">
         <button
           onClick={() => onModeChange("monthly")}
