@@ -7,6 +7,7 @@ import { Eye, Search, ArrowUpDown, Calendar, MapPin, CreditCard, X, ChevronRight
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Order {
   id: string;
@@ -54,6 +55,7 @@ const statusActions: Record<string, string[]> = {
 };
 
 const Orders = () => {
+  const isMobile = useIsMobile();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -90,20 +92,20 @@ const Orders = () => {
   };
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Orders / Bookings</h1>
+    <div className="p-4 md:p-6">
+      <div className="mb-4 md:mb-6">
+        <h1 className="text-xl md:text-2xl font-bold text-foreground">Orders / Bookings</h1>
         <p className="text-sm text-muted-foreground">{orders.length} total bookings · {orders.filter(o => o.status === "Active").length} active</p>
       </div>
 
       {/* Status Tabs */}
-      <div className="flex gap-2 mb-4 flex-wrap">
+      <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
         {(["All", "Pending", "Confirmed", "Active", "Completed", "Cancelled"] as const).map((s) => (
           <Button
             key={s}
             variant={statusFilter === s ? "default" : "outline"}
             size="sm"
-            className={statusFilter === s ? "bg-primary" : ""}
+            className={cn("shrink-0", statusFilter === s ? "bg-primary" : "")}
             onClick={() => setStatusFilter(s)}
           >
             {s}
@@ -112,56 +114,84 @@ const Orders = () => {
         ))}
       </div>
 
-      <div className="relative mb-4 max-w-sm">
+      <div className="relative mb-4">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input placeholder="Search by ID, car, or customer..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" />
       </div>
 
-      <div className="border border-border rounded-lg overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Booking ID</TableHead>
-              <TableHead>Car</TableHead>
-              <TableHead>Customer</TableHead>
-              <TableHead>Period</TableHead>
-              <TableHead>
-                <button className="flex items-center gap-1" onClick={() => toggleSort("total")}>
-                  Total <ArrowUpDown className="h-3 w-3" />
-                </button>
-              </TableHead>
-              <TableHead>Payment</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>
-                <button className="flex items-center gap-1" onClick={() => toggleSort("date")}>
-                  Date <ArrowUpDown className="h-3 w-3" />
-                </button>
-              </TableHead>
-              <TableHead className="w-16">View</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {filtered.map((o) => (
-              <TableRow key={o.id} className="cursor-pointer hover:bg-muted/50" onClick={() => setSelectedOrder(o)}>
-                <TableCell className="font-mono text-sm text-foreground">{o.id}</TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <img src={o.carImage} alt="" className="w-10 h-7 object-cover rounded" />
-                    <span className="text-sm text-foreground">{o.car}</span>
-                  </div>
-                </TableCell>
-                <TableCell className="text-sm text-muted-foreground">{o.customer}</TableCell>
-                <TableCell className="text-sm">{o.period}</TableCell>
-                <TableCell className="text-sm font-medium">{o.total}</TableCell>
-                <TableCell><Badge variant="secondary" className="text-xs">{o.payment}</Badge></TableCell>
-                <TableCell><Badge className={cn("border-0 text-xs", statusColors[o.status])}>{o.status}</Badge></TableCell>
-                <TableCell className="text-sm text-muted-foreground">{o.date}</TableCell>
-                <TableCell><Button variant="ghost" size="icon" className="h-8 w-8"><Eye className="h-3.5 w-3.5" /></Button></TableCell>
+      {/* Mobile: Card Layout */}
+      {isMobile ? (
+        <div className="space-y-3">
+          {filtered.map((o) => (
+            <div key={o.id} className="border border-border rounded-lg p-3 bg-card cursor-pointer active:bg-muted/50" onClick={() => setSelectedOrder(o)}>
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-xs text-muted-foreground">{o.id}</span>
+                <Badge className={cn("border-0 text-xs", statusColors[o.status])}>{o.status}</Badge>
+              </div>
+              <div className="flex items-center gap-2 mb-2">
+                <img src={o.carImage} alt="" className="w-12 h-8 object-cover rounded" />
+                <div>
+                  <p className="text-sm font-medium text-foreground">{o.car}</p>
+                  <p className="text-xs text-muted-foreground">{o.customer}</p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-muted-foreground">{o.period} · {o.date}</span>
+                <div className="flex items-center gap-2">
+                  <Badge variant="secondary" className="text-xs">{o.payment}</Badge>
+                  <span className="font-semibold text-foreground">{o.total}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="border border-border rounded-lg overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Booking ID</TableHead>
+                <TableHead>Car</TableHead>
+                <TableHead>Customer</TableHead>
+                <TableHead>Period</TableHead>
+                <TableHead>
+                  <button className="flex items-center gap-1" onClick={() => toggleSort("total")}>
+                    Total <ArrowUpDown className="h-3 w-3" />
+                  </button>
+                </TableHead>
+                <TableHead>Payment</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>
+                  <button className="flex items-center gap-1" onClick={() => toggleSort("date")}>
+                    Date <ArrowUpDown className="h-3 w-3" />
+                  </button>
+                </TableHead>
+                <TableHead className="w-16">View</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {filtered.map((o) => (
+                <TableRow key={o.id} className="cursor-pointer hover:bg-muted/50" onClick={() => setSelectedOrder(o)}>
+                  <TableCell className="font-mono text-sm text-foreground">{o.id}</TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <img src={o.carImage} alt="" className="w-10 h-7 object-cover rounded" />
+                      <span className="text-sm text-foreground">{o.car}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-sm text-muted-foreground">{o.customer}</TableCell>
+                  <TableCell className="text-sm">{o.period}</TableCell>
+                  <TableCell className="text-sm font-medium">{o.total}</TableCell>
+                  <TableCell><Badge variant="secondary" className="text-xs">{o.payment}</Badge></TableCell>
+                  <TableCell><Badge className={cn("border-0 text-xs", statusColors[o.status])}>{o.status}</Badge></TableCell>
+                  <TableCell className="text-sm text-muted-foreground">{o.date}</TableCell>
+                  <TableCell><Button variant="ghost" size="icon" className="h-8 w-8"><Eye className="h-3.5 w-3.5" /></Button></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
 
       {/* Order Detail Dialog */}
       <Dialog open={!!selectedOrder} onOpenChange={() => setSelectedOrder(null)}>

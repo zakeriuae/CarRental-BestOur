@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface UserData {
   id: string;
@@ -47,6 +48,7 @@ const mockUsers: UserData[] = [
 ];
 
 const Users = () => {
+  const isMobile = useIsMobile();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [users, setUsers] = useState(mockUsers);
@@ -62,14 +64,14 @@ const Users = () => {
   };
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Users Management</h1>
+    <div className="p-4 md:p-6">
+      <div className="mb-4 md:mb-6">
+        <h1 className="text-xl md:text-2xl font-bold text-foreground">Users Management</h1>
         <p className="text-sm text-muted-foreground">{users.length} registered users · {users.filter(u => u.verified).length} verified</p>
       </div>
 
       <div className="flex flex-wrap gap-3 mb-4">
-        <div className="relative flex-1 min-w-[200px] max-w-sm">
+        <div className="relative flex-1 min-w-[180px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input placeholder="Search users..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" />
         </div>
@@ -85,65 +87,95 @@ const Users = () => {
         </Select>
       </div>
 
-      <div className="border border-border rounded-lg overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Contact</TableHead>
-              <TableHead>Verified</TableHead>
-              <TableHead>Rentals</TableHead>
-              <TableHead>Total Spent</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Joined</TableHead>
-              <TableHead className="w-20">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {filtered.map((u) => (
-              <TableRow key={u.id} className="cursor-pointer hover:bg-muted/50" onClick={() => setSelectedUser(u)}>
-                <TableCell className="font-medium text-foreground">{u.name}</TableCell>
-                <TableCell>
-                  <div className="text-xs text-muted-foreground">{u.email}</div>
-                  <div className="text-xs text-muted-foreground">{u.phone}</div>
-                </TableCell>
-                <TableCell>
+      {/* Mobile: Card Layout */}
+      {isMobile ? (
+        <div className="space-y-3">
+          {filtered.map((u) => (
+            <div key={u.id} className="border border-border rounded-lg p-3 bg-card cursor-pointer active:bg-muted/50" onClick={() => setSelectedUser(u)}>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="font-medium text-sm text-foreground">{u.name}</span>
+                <Badge className={cn("border-0 text-xs",
+                  u.status === "Active" ? "bg-accent/10 text-accent" :
+                  u.status === "Pending" ? "bg-warning/10 text-warning" :
+                  u.status === "Flagged" ? "bg-destructive/10 text-destructive" :
+                  "bg-muted text-muted-foreground"
+                )}>{u.status}</Badge>
+              </div>
+              <div className="text-xs text-muted-foreground mb-2">{u.email}</div>
+              <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2">
                   {u.verified
-                    ? <Badge className="bg-accent/10 text-accent border-0 text-xs gap-1"><Shield className="h-3 w-3" />Verified</Badge>
-                    : <Badge variant="secondary" className="text-xs">Pending</Badge>
+                    ? <Badge className="bg-accent/10 text-accent border-0 text-[10px] gap-1"><Shield className="h-3 w-3" />Verified</Badge>
+                    : <Badge variant="secondary" className="text-[10px]">Unverified</Badge>
                   }
-                </TableCell>
-                <TableCell className="text-sm">{u.rentals}</TableCell>
-                <TableCell className="text-sm font-medium">AED {u.totalSpent.toLocaleString()}</TableCell>
-                <TableCell>
-                  <Badge className={cn("border-0 text-xs",
-                    u.status === "Active" ? "bg-accent/10 text-accent" :
-                    u.status === "Pending" ? "bg-warning/10 text-warning" :
-                    u.status === "Flagged" ? "bg-destructive/10 text-destructive" :
-                    "bg-muted text-muted-foreground"
-                  )}>{u.status}</Badge>
-                </TableCell>
-                <TableCell className="text-xs text-muted-foreground">{u.joinDate}</TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => e.stopPropagation()}>
-                        <MoreHorizontal className="h-3.5 w-3.5" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setSelectedUser(u); }}>View Profile</DropdownMenuItem>
-                      {u.verified ? null : <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setUsers(prev => prev.map(x => x.id === u.id ? { ...x, verified: true } : x)); }}>Verify</DropdownMenuItem>}
-                      {u.status !== "Blocked" && <DropdownMenuItem onClick={(e) => { e.stopPropagation(); updateUserStatus(u.id, "Blocked"); }} className="text-destructive">Block User</DropdownMenuItem>}
-                      {u.status === "Blocked" && <DropdownMenuItem onClick={(e) => { e.stopPropagation(); updateUserStatus(u.id, "Active"); }}>Unblock User</DropdownMenuItem>}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                  <span className="text-muted-foreground">{u.rentals} rentals</span>
+                </div>
+                <span className="font-semibold text-foreground">AED {u.totalSpent.toLocaleString()}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="border border-border rounded-lg overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Contact</TableHead>
+                <TableHead>Verified</TableHead>
+                <TableHead>Rentals</TableHead>
+                <TableHead>Total Spent</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Joined</TableHead>
+                <TableHead className="w-20">Actions</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {filtered.map((u) => (
+                <TableRow key={u.id} className="cursor-pointer hover:bg-muted/50" onClick={() => setSelectedUser(u)}>
+                  <TableCell className="font-medium text-foreground">{u.name}</TableCell>
+                  <TableCell>
+                    <div className="text-xs text-muted-foreground">{u.email}</div>
+                    <div className="text-xs text-muted-foreground">{u.phone}</div>
+                  </TableCell>
+                  <TableCell>
+                    {u.verified
+                      ? <Badge className="bg-accent/10 text-accent border-0 text-xs gap-1"><Shield className="h-3 w-3" />Verified</Badge>
+                      : <Badge variant="secondary" className="text-xs">Pending</Badge>
+                    }
+                  </TableCell>
+                  <TableCell className="text-sm">{u.rentals}</TableCell>
+                  <TableCell className="text-sm font-medium">AED {u.totalSpent.toLocaleString()}</TableCell>
+                  <TableCell>
+                    <Badge className={cn("border-0 text-xs",
+                      u.status === "Active" ? "bg-accent/10 text-accent" :
+                      u.status === "Pending" ? "bg-warning/10 text-warning" :
+                      u.status === "Flagged" ? "bg-destructive/10 text-destructive" :
+                      "bg-muted text-muted-foreground"
+                    )}>{u.status}</Badge>
+                  </TableCell>
+                  <TableCell className="text-xs text-muted-foreground">{u.joinDate}</TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => e.stopPropagation()}>
+                          <MoreHorizontal className="h-3.5 w-3.5" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setSelectedUser(u); }}>View Profile</DropdownMenuItem>
+                        {u.verified ? null : <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setUsers(prev => prev.map(x => x.id === u.id ? { ...x, verified: true } : x)); }}>Verify</DropdownMenuItem>}
+                        {u.status !== "Blocked" && <DropdownMenuItem onClick={(e) => { e.stopPropagation(); updateUserStatus(u.id, "Blocked"); }} className="text-destructive">Block User</DropdownMenuItem>}
+                        {u.status === "Blocked" && <DropdownMenuItem onClick={(e) => { e.stopPropagation(); updateUserStatus(u.id, "Active"); }}>Unblock User</DropdownMenuItem>}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
 
       {/* User Detail Dialog */}
       <Dialog open={!!selectedUser} onOpenChange={() => setSelectedUser(null)}>
