@@ -55,6 +55,7 @@ const statusActions: Record<string, string[]> = {
 };
 
 const Orders = () => {
+  const isMobile = useIsMobile();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
