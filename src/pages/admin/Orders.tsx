@@ -7,6 +7,7 @@ import { Eye, Search, ArrowUpDown, Calendar, MapPin, CreditCard, X, ChevronRight
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Order {
   id: string;
