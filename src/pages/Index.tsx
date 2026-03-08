@@ -35,9 +35,13 @@ const Index = () => {
   const filteredCars = useMemo(() => {
     let result = [...cars];
     if (selectedCategory) {
-      result = result.filter((c) =>
-        selectedCategory === "suv" ? c.bodyType === "SUV" : c.category === categoryMap[selectedCategory]
-      );
+      if (needMap[selectedCategory]) {
+        result = result.filter(needMap[selectedCategory]);
+      } else {
+        result = result.filter((c) =>
+          selectedCategory === "suv" ? c.bodyType === "SUV" : c.category === categoryMap[selectedCategory]
+        );
+      }
     }
     if (filters.bodyTypes.length > 0) result = result.filter((c) => filters.bodyTypes.includes(c.bodyType));
     if (filters.fuelTypes.length > 0) result = result.filter((c) => filters.fuelTypes.includes(c.fuel));
