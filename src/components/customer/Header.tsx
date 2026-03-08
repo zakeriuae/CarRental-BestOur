@@ -1,4 +1,4 @@
-import { Menu, Search, User } from "lucide-react";
+import { Menu, Calendar, HelpCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";

@@ -1,13 +1,12 @@
-import { Home, Search, MessageCircle, CalendarDays, User } from "lucide-react";
+import { Home, MessageCircle, CalendarDays, HelpCircle } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { icon: Home, label: "Home", path: "/", isWhatsApp: false },
-  { icon: Search, label: "Search", path: "/", isWhatsApp: false },
   { icon: MessageCircle, label: "WhatsApp", path: "https://wa.me/", isWhatsApp: true },
   { icon: CalendarDays, label: "Bookings", path: "/my-bookings", isWhatsApp: false },
-  { icon: User, label: "Profile", path: "/support", isWhatsApp: false },
+  { icon: HelpCircle, label: "Support", path: "/support", isWhatsApp: false },
 ];
 
 const BottomNav = () => {
