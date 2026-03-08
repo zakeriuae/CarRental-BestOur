@@ -48,6 +48,7 @@ const mockUsers: UserData[] = [
 ];
 
 const Users = () => {
+  const isMobile = useIsMobile();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [users, setUsers] = useState(mockUsers);
