@@ -82,6 +82,9 @@ const Index = () => {
             <PromoBanner />
           </FadeIn>
           <FadeIn delay={0.15}>
+            <RamadanBanner />
+          </FadeIn>
+          <FadeIn delay={0.2}>
             <RentalToggle mode={mode} onModeChange={setMode} />
           </FadeIn>
           <FadeIn delay={0.2}>
