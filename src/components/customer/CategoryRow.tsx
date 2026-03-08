@@ -67,7 +67,11 @@ const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
                 : "bg-card border-border hover:border-accent/30 text-foreground"
             )}
           >
-            <span>{cat.emoji}</span>
+            <img
+              src={needIconMap[cat.id]}
+              alt={cat.label}
+              className="h-5 w-5 object-contain"
+            />
             <span>{cat.label}</span>
           </button>
         ))}
