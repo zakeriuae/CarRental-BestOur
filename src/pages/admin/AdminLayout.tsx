@@ -124,10 +124,11 @@ const AdminLayout = () => {
             );
           })}
         </nav>
-        <div className="px-4 py-3 border-t border-primary-foreground/10">
+        <div className="px-4 py-3 border-t border-primary-foreground/10 flex items-center justify-between">
           <Link to="/" className={cn("text-xs text-primary-foreground/50 hover:text-primary-foreground", collapsed && "hidden")}>
             ← Back to App
           </Link>
+          <ThemeButton />
         </div>
       </aside>
       <main className="flex-1 overflow-auto">
