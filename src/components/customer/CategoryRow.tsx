@@ -30,8 +30,8 @@ interface CategoryRowProps {
 
 const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
   return (
-    <div className="mt-5 px-4 md:px-6 lg:px-8">
-      <div className="flex gap-2.5 overflow-x-auto scrollbar-hide">
+    <div className="mt-5 px-4 md:px-6 lg:px-8 overflow-x-auto scrollbar-hide">
+      <div className="flex gap-2.5 w-max md:w-auto md:flex-wrap">
         {/* Body Type Categories */}
         {categories.map((cat) => (
           <button
