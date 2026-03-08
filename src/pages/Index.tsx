@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal, MessageCircle } from "lucide-react";
 import Header from "@/components/customer/Header";
 import PromoBanner from "@/components/customer/PromoBanner";
 import RentalToggle from "@/components/customer/RentalToggle";
