@@ -65,11 +65,8 @@ export default {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
         },
-        teal: {
-          DEFAULT: "hsl(var(--teal))",
-          light: "hsl(var(--teal-light))",
-        },
         discount: "hsl(var(--discount))",
+        glow: "hsl(var(--glow))",
       },
       borderRadius: {
         lg: "var(--radius)",
