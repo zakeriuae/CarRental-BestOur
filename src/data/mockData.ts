@@ -163,6 +163,7 @@ export const cars: Car[] = [
     highlights: ["V8 5.0L", "Track Mode"],
     priceMonthly: 7500,
     priceDaily: 500,
+    originalPriceDaily: 650,
     features: ["V8 5.0L Engine", "Track Mode", "Launch Control", "Recaro Seats", "Digital Cluster", "B&O Audio", "MagneRide Suspension", "Performance Exhaust"],
     available: true,
   },
