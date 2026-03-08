@@ -1,12 +1,13 @@
-import { Home, Search, CalendarDays, User } from "lucide-react";
+import { Home, Search, MessageCircle, CalendarDays, User } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { icon: Home, label: "Home", path: "/" },
-  { icon: Search, label: "Search", path: "/" },
-  { icon: CalendarDays, label: "Bookings", path: "/my-bookings" },
-  { icon: User, label: "Profile", path: "/support" },
+  { icon: Home, label: "Home", path: "/", isWhatsApp: false },
+  { icon: Search, label: "Search", path: "/", isWhatsApp: false },
+  { icon: MessageCircle, label: "WhatsApp", path: "https://wa.me/", isWhatsApp: true },
+  { icon: CalendarDays, label: "Bookings", path: "/my-bookings", isWhatsApp: false },
+  { icon: User, label: "Profile", path: "/support", isWhatsApp: false },
 ];
 
 const BottomNav = () => {
@@ -16,8 +17,30 @@ const BottomNav = () => {
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border md:hidden">
       <div className="flex items-center justify-around py-2 pb-[env(safe-area-inset-bottom)]">
         {navItems.map((item) => {
-          const isActive = location.pathname === item.path || 
-            (item.path === "/" && location.pathname === "/");
+          const isActive = !item.isWhatsApp && (
+            location.pathname === item.path ||
+            (item.path === "/" && location.pathname === "/")
+          );
+
+          if (item.isWhatsApp) {
+            return (
+              <a
+                key={item.label}
+                href={item.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg transition-colors min-w-[60px] -mt-5"
+              >
+                <div className="bg-[#25D366] rounded-full p-2.5 shadow-lg">
+                  <item.icon className="h-5 w-5 text-white" />
+                </div>
+                <span className="text-[10px] font-medium text-muted-foreground">
+                  {item.label}
+                </span>
+              </a>
+            );
+          }
+
           return (
             <Link
               key={item.label}
