@@ -3,6 +3,7 @@ import { SlidersHorizontal, MessageCircle } from "lucide-react";
 import Header from "@/components/customer/Header";
 import PromoBanner from "@/components/customer/PromoBanner";
 import RentalToggle from "@/components/customer/RentalToggle";
+import RamadanBanner from "@/components/customer/RamadanBanner";
 import CategoryRow from "@/components/customer/CategoryRow";
 import CarCard from "@/components/customer/CarCard";
 import DealsSection from "@/components/customer/DealsSection";
@@ -81,6 +82,9 @@ const Index = () => {
             <PromoBanner />
           </FadeIn>
           <FadeIn delay={0.15}>
+            <RamadanBanner />
+          </FadeIn>
+          <FadeIn delay={0.2}>
             <RentalToggle mode={mode} onModeChange={setMode} />
           </FadeIn>
           <FadeIn delay={0.2}>
