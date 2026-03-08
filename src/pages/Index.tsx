@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal, MessageCircle } from "lucide-react";
 import Header from "@/components/customer/Header";
 import PromoBanner from "@/components/customer/PromoBanner";
 import RentalToggle from "@/components/customer/RentalToggle";
@@ -122,6 +122,17 @@ const Index = () => {
 
       <Footer />
       <BottomNav />
+
+      {/* Desktop sticky WhatsApp button */}
+      <a
+        href="https://wa.me/+971507158137"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hidden md:flex fixed bottom-6 right-6 z-50 items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white px-5 py-3 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
+      >
+        <MessageCircle className="h-5 w-5" />
+        <span className="text-sm font-semibold">WhatsApp</span>
+      </a>
 
       <FilterModal
         open={filtersOpen}
