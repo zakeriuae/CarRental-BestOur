@@ -7,6 +7,7 @@ import CategoryRow from "@/components/customer/CategoryRow";
 import CarCard from "@/components/customer/CarCard";
 import DealsSection from "@/components/customer/DealsSection";
 import BottomNav from "@/components/customer/BottomNav";
+import Footer from "@/components/customer/Footer";
 import FilterModal, { FilterState, defaultFilters } from "@/components/customer/FilterModal";
 import { cars } from "@/data/mockData";
 import { Button } from "@/components/ui/button";
@@ -119,6 +120,7 @@ const Index = () => {
         </div>
       </PageTransition>
 
+      <Footer />
       <BottomNav />
 
       <FilterModal
