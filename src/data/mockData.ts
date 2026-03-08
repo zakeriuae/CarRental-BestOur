@@ -163,6 +163,8 @@ export const cars: Car[] = [
     highlights: ["V8 5.0L", "Track Mode"],
     priceMonthly: 7500,
     priceDaily: 500,
+    originalPriceMonthly: 9000,
+    originalPriceDaily: 650,
     features: ["V8 5.0L Engine", "Track Mode", "Launch Control", "Recaro Seats", "Digital Cluster", "B&O Audio", "MagneRide Suspension", "Performance Exhaust"],
     available: true,
   },
@@ -209,6 +211,13 @@ export const categories = [
   { id: "comfort", label: "Comfort+", icon: "/category-comfort.png" },
   { id: "budget", label: "Budget", icon: "/category-budget.png" },
   { id: "sports", label: "Sports", icon: "/category-sports.png" },
+] as const;
+
+export const needCategories = [
+  { id: "luxury", label: "Luxury", emoji: "👑" },
+  { id: "economy", label: "Economy", emoji: "💰" },
+  { id: "family", label: "Family", emoji: "👨‍👩‍👧‍👦" },
+  { id: "business", label: "Business", emoji: "💼" },
 ] as const;
 
 export const faqData = [
