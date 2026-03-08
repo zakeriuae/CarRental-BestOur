@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "next-themes";
 import Index from "./pages/Index";
 import CarDetail from "./pages/CarDetail";
 import Booking from "./pages/Booking";
@@ -19,30 +20,32 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/car/:id" element={<CarDetail />} />
-          <Route path="/booking/:id" element={<Booking />} />
-          <Route path="/my-bookings" element={<MyBookings />} />
-          <Route path="/support" element={<Support />} />
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<FleetManagement />} />
-            <Route path="fleet" element={<FleetManagement />} />
-            <Route path="discounts" element={<Discounts />} />
-            <Route path="orders" element={<Orders />} />
-            <Route path="users" element={<Users />} />
-            <Route path="reports" element={<Reports />} />
-          </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/car/:id" element={<CarDetail />} />
+            <Route path="/booking/:id" element={<Booking />} />
+            <Route path="/my-bookings" element={<MyBookings />} />
+            <Route path="/support" element={<Support />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<FleetManagement />} />
+              <Route path="fleet" element={<FleetManagement />} />
+              <Route path="discounts" element={<Discounts />} />
+              <Route path="orders" element={<Orders />} />
+              <Route path="users" element={<Users />} />
+              <Route path="reports" element={<Reports />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </ThemeProvider>
 );
 
 export default App;

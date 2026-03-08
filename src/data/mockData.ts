@@ -33,21 +33,21 @@ export const promoBanners: PromoBanner[] = [
     title: "Ramadan Special",
     subtitle: "Get up to 30% off on monthly rentals",
     discount: "30% OFF",
-    bgColor: "from-primary to-accent",
+    bgColor: "from-[hsl(252,60%,52%)] to-[hsl(220,80%,56%)]",
   },
   {
     id: "2",
     title: "Weekend Getaway",
     subtitle: "Daily rentals from AED 99/day",
     discount: "FROM AED 99",
-    bgColor: "from-accent to-primary",
+    bgColor: "from-[hsl(220,80%,56%)] to-[hsl(270,60%,50%)]",
   },
   {
     id: "3",
     title: "SUV Season",
     subtitle: "Explore the desert in style",
     discount: "20% OFF",
-    bgColor: "from-primary/90 to-primary",
+    bgColor: "from-[hsl(270,50%,45%)] to-[hsl(252,60%,52%)]",
   },
 ];
 
