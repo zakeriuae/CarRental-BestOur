@@ -1,5 +1,16 @@
 import { categories } from "@/data/mockData";
 import { cn } from "@/lib/utils";
+import suvIcon from "@/assets/category-suv.png";
+import comfortIcon from "@/assets/category-comfort.png";
+import budgetIcon from "@/assets/category-budget.png";
+import sportsIcon from "@/assets/category-sports.png";
+
+const iconMap: Record<string, string> = {
+  suv: suvIcon,
+  comfort: comfortIcon,
+  budget: budgetIcon,
+  sports: sportsIcon,
+};
 
 interface CategoryRowProps {
   selected: string | null;
@@ -14,13 +25,17 @@ const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
           key={cat.id}
           onClick={() => onSelect(selected === cat.id ? null : cat.id)}
           className={cn(
-            "flex flex-col items-center gap-1.5 min-w-[72px] py-3 px-3 rounded-xl transition-all border",
+            "flex flex-col items-center gap-1.5 min-w-[80px] py-3 px-3 rounded-xl transition-all border",
             selected === cat.id
               ? "bg-primary text-primary-foreground border-primary"
               : "bg-card border-border hover:border-primary/30"
           )}
         >
-          <span className="text-2xl">{cat.icon}</span>
+          <img
+            src={iconMap[cat.id]}
+            alt={cat.label}
+            className="h-10 w-16 object-contain"
+          />
           <span className="text-xs font-medium whitespace-nowrap">{cat.label}</span>
         </button>
       ))}

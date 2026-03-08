@@ -205,10 +205,10 @@ export const cars: Car[] = [
 ];
 
 export const categories = [
-  { id: "suv", label: "SUVs", icon: "🚙" },
-  { id: "comfort", label: "Comfort+", icon: "🚗" },
-  { id: "budget", label: "Budget", icon: "💰" },
-  { id: "sports", label: "Sports", icon: "🏎️" },
+  { id: "suv", label: "SUVs", icon: "/category-suv.png" },
+  { id: "comfort", label: "Comfort+", icon: "/category-comfort.png" },
+  { id: "budget", label: "Budget", icon: "/category-budget.png" },
+  { id: "sports", label: "Sports", icon: "/category-sports.png" },
 ] as const;
 
 export const faqData = [
