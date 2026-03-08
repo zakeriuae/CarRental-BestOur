@@ -25,6 +25,13 @@ const Index = () => {
     sports: "Sports",
   };
 
+  const needMap: Record<string, (c: typeof cars[0]) => boolean> = {
+    luxury: (c) => c.category === "Luxury",
+    economy: (c) => c.category === "Budget",
+    family: (c) => c.seats >= 7,
+    business: (c) => c.category === "Luxury" || c.category === "Comfort+",
+  };
+
   const filteredCars = useMemo(() => {
     let result = [...cars];
     if (selectedCategory) {
