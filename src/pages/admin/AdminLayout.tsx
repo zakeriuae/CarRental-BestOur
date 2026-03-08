@@ -51,11 +51,23 @@ const AdminLayout = () => {
   const isMobile = useIsMobile();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+
+  const ThemeButton = ({ className = "" }: { className?: string }) => (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className={cn("text-primary-foreground hover:bg-primary-foreground/10", className)}
+    >
+      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+    </Button>
+  );
 
   if (isMobile) {
     return (
       <div className="flex flex-col min-h-screen bg-background">
-        {/* Mobile header */}
         <header className="sticky top-0 z-50 bg-primary text-primary-foreground flex items-center justify-between px-4 py-3">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -71,7 +83,7 @@ const AdminLayout = () => {
             </SheetContent>
           </Sheet>
           <span className="font-bold text-lg">Admin Panel</span>
-          <div className="w-10" />
+          <ThemeButton />
         </header>
         <main className="flex-1 overflow-auto">
           <Outlet />
