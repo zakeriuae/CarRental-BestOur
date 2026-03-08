@@ -4,12 +4,23 @@ import suvIcon from "@/assets/category-suv.png";
 import comfortIcon from "@/assets/category-comfort.png";
 import budgetIcon from "@/assets/category-budget.png";
 import sportsIcon from "@/assets/category-sports.png";
+import luxuryIcon from "@/assets/icon-luxury.png";
+import economyIcon from "@/assets/icon-economy.png";
+import familyIcon from "@/assets/icon-family.png";
+import businessIcon from "@/assets/icon-business.png";
 
 const iconMap: Record<string, string> = {
   suv: suvIcon,
   comfort: comfortIcon,
   budget: budgetIcon,
   sports: sportsIcon,
+};
+
+const needIconMap: Record<string, string> = {
+  luxury: luxuryIcon,
+  economy: economyIcon,
+  family: familyIcon,
+  business: businessIcon,
 };
 
 interface CategoryRowProps {
@@ -56,7 +67,11 @@ const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
                 : "bg-card border-border hover:border-accent/30 text-foreground"
             )}
           >
-            <span>{cat.emoji}</span>
+            <img
+              src={needIconMap[cat.id]}
+              alt={cat.label}
+              className="h-5 w-5 object-contain"
+            />
             <span>{cat.label}</span>
           </button>
         ))}
