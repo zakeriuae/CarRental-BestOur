@@ -28,8 +28,8 @@
     --muted-foreground: 209 21% 31%;
     /* Charcoal Blue */
 
-    --accent: 326 14% 35%;
-    /* Mauve Shadow */
+    --accent: 356 61% 54%;
+    /* Raspberry Red */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 55%;
@@ -78,7 +78,7 @@
     --muted: 213 40% 20%;
     --muted-foreground: 209 21% 60%;
 
-    --accent: 326 14% 45%;
+    --accent: 356 61% 54%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62% 45%;
