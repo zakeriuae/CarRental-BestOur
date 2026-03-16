@@ -12,7 +12,7 @@ const Header = () => {
           <img src="/logo.png" alt="BEST OUR" className="h-[46px] w-[52px] object-contain drop-shadow-md" />
           <div className="flex flex-col justify-center">
             <span className="text-xl md:text-2xl font-black tracking-wider text-[#27405E] drop-shadow-sm uppercase leading-none">BEST OUR</span>
-            <span className="text-[11px] md:text-xs font-bold tracking-[0.2em] text-[#D1434D] uppercase mt-0.5">CAR RENTAL</span>
+            <span className="text-[11px] md:text-xs font-bold tracking-[0.2em] text-white uppercase mt-0.5">CAR RENTAL</span>
           </div>
         </Link>
 
