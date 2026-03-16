@@ -6,10 +6,11 @@ import RentalToggle from "@/components/customer/RentalToggle";
 import RamadanBanner from "@/components/customer/RamadanBanner";
 import CategoryRow from "@/components/customer/CategoryRow";
 import CarCard from "@/components/customer/CarCard";
-import DealsSection from "@/components/customer/DealsSection";
+
 import BottomNav from "@/components/customer/BottomNav";
 import Footer from "@/components/customer/Footer";
 import FilterModal, { FilterState, defaultFilters } from "@/components/customer/FilterModal";
+import AdvancedFilterBar from "@/components/customer/AdvancedFilterBar";
 import { cars } from "@/data/mockData";
 import { Button } from "@/components/ui/button";
 import { PageTransition, FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/MotionWrappers";
@@ -90,9 +91,7 @@ const Index = () => {
           <FadeIn delay={0.2}>
             <CategoryRow selected={selectedCategory} onSelect={setSelectedCategory} />
           </FadeIn>
-          <FadeIn delay={0.25}>
-            <DealsSection mode={mode} />
-          </FadeIn>
+
 
           <section className="mt-6 px-4 md:px-6 lg:px-8">
             <FadeIn delay={0.3}>
@@ -106,6 +105,7 @@ const Index = () => {
                   )}
                 </Button>
               </div>
+              <AdvancedFilterBar filters={filters} onApply={handleApplyFilters} totalCars={filteredCars.length} />
             </FadeIn>
             <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredCars.map((car) => (
@@ -129,7 +129,7 @@ const Index = () => {
 
       {/* Desktop sticky WhatsApp button */}
       <a
-        href="https://wa.me/+971507158137"
+        href="https://wa.me/+971567678867"
         target="_blank"
         rel="noopener noreferrer"
         className="hidden md:flex fixed bottom-6 right-6 z-50 items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white px-5 py-3 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"

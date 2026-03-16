@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ShieldCheck, BadgeDollarSign, Clock } from "lucide-react";
-import hero1 from "@/assets/hero-1.jpg";
+import hero1 from "@/assets/office.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 
 const slides = [
   {
     image: hero1,
-    title: "DriveX — Premium Car Rental",
+    title: "BEST OUR — Premium Car Rental",
     subtitle: "The easiest way to rent your dream car",
   },
   {
@@ -78,7 +78,11 @@ const PromoBanner = () => {
         </div>
 
         {/* Image Carousel - Right Side */}
-        <div className="lg:col-span-2 order-0 lg:order-2 relative rounded-2xl overflow-hidden group h-[200px] sm:h-[260px] lg:h-full lg:min-h-[280px]">
+        <div className="lg:col-span-2 order-0 lg:order-2 relative rounded-2xl overflow-hidden group h-[250px] sm:h-[300px] lg:h-[360px]">
+          {/* Floating Logo Top Left */}
+          <div className="absolute top-4 left-4 z-20 drop-shadow-xl bg-white/10 rounded-xl p-1 backdrop-blur-sm">
+            <img src="/logo.png" alt="BEST OUR" className="h-16 w-20 md:h-20 md:w-24 object-contain" />
+          </div>
           <div
             className="flex h-full transition-transform duration-700 ease-out"
             style={{ transform: `translateX(-${current * 100}%)` }}
@@ -123,9 +127,8 @@ const PromoBanner = () => {
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === current ? "w-6 bg-white" : "w-1.5 bg-white/50"
-                }`}
+                className={`h-1.5 rounded-full transition-all ${i === current ? "w-6 bg-white" : "w-1.5 bg-white/50"
+                  }`}
               />
             ))}
           </div>

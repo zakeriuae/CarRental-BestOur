@@ -71,7 +71,10 @@ const CategoryRow = ({ selected, onSelect }: CategoryRowProps) => {
             <img
               src={needIconMap[cat.id]}
               alt={cat.label}
-              className="h-9 w-9 object-contain"
+              className={cn(
+                "h-9 w-9 object-contain drop-shadow-sm",
+                selected !== cat.id && "dark:invert dark:opacity-80"
+              )}
             />
             <span className="text-[11px] font-medium whitespace-nowrap">{cat.label}</span>
           </button>
